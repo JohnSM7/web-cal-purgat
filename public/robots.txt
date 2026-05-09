@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calpurgat.com/sitemap-index.xml

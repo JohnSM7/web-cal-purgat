@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import RomanArch from "./decor/RomanArch.astro";
+import sala from "../assets/photos/restaurant/sala.jpg";
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+<section id="casa" class="relative stone-bg py-28 md:py-36 overflow-hidden">
+  <RomanArch class="absolute -top-12 -left-12 w-[260px] h-[300px] text-stone-300/45" strokeWidth={1.2} />
+
+  <div class="container-page relative">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-24">
+        <p class="eyebrow mb-6">{t.casa.eyebrow}</p>
+        <h2 class="display-lg text-charcoal max-w-md">
+          {t.casa.title}
+        </h2>
+      </div>
+
+      <div class="lg:col-span-4 order-first lg:order-none">
+        <figure class="relative rounded-2xl overflow-hidden bg-stone-300 aspect-[4/5] border border-stone-300/55 shadow-[0_30px_60px_-30px_oklch(0.30_0.115_22/0.4)]">
+          <Image
+            src={sala}
+            alt="Sala interior de Cal Purgat — parets vermelles, taules amb tovalles blaves i prestatge de vins"
+            widths={[400, 800, 1200]}
+            sizes="(min-width: 1024px) 33vw, 100vw"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-wine-night/35 to-transparent pointer-events-none"></div>
+          <figcaption class="absolute bottom-5 left-6 right-6 text-cream font-display italic text-base drop-shadow-md">
+            La sala. Cinc taules, una història.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="lg:col-span-4 space-y-7">
+        <p class="text-lg leading-relaxed text-ink/90 font-light">
+          {t.casa.body}
+        </p>
+        <p class="font-display italic text-stone-700 text-xl">
+          {t.casa.detail}
+        </p>
+
+        <div class="hairline my-2"></div>
+
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-7 pt-3">
+          {t.casa.facts.map((fact) => (
+            <div>
+              <dt class="text-[11px] tracking-[0.22em] uppercase text-stone-700 mb-2">
+                {fact.label}
+              </dt>
+              <dd class="font-display text-3xl text-wine-deep leading-none">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

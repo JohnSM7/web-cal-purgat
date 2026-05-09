@@ -1,0 +1,20 @@
+---
+interface Props {
+  class?: string;
+  size?: "sm" | "md";
+}
+const { class: className = "", size = "md" } = Astro.props;
+const fontSize = size === "sm" ? "1.4rem" : "1.75rem";
+---
+<a href="/" class={`group inline-flex items-center gap-3 ${className}`} aria-label="Cal Purgat — Inici">
+  <svg width="20" height="26" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M2 26 V13 A9 9 0 0 1 20 13 V26" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="11" cy="13" r="1.4" fill="currentColor"/>
+  </svg>
+  <span
+    class="leading-none tracking-tight"
+    style={`font-family: var(--font-blackletter); font-size: ${fontSize};`}
+  >
+    Cal Purgat
+  </span>
+</a>

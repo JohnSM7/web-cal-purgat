@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="oklch(0.30 0.115 22)"/>
+      <stop offset="100%" stop-color="oklch(0.18 0.07 22)"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="50%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="oklch(0.602 0.135 38)" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="oklch(0.30 0.115 22)" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/>
+      <feColorMatrix values="0 0 0 0 0.96 0 0 0 0 0.92 0 0 0 0 0.84 0 0 0 0.06 0"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#warm)"/>
+  <rect width="1200" height="630" filter="url(#grain)" opacity="0.4"/>
+
+  <!-- Decorative arch -->
+  <g transform="translate(950, 90)" stroke="oklch(0.78 0.108 82)" stroke-width="1.5" fill="none" opacity="0.45">
+    <path d="M0 460 V200 A140 140 0 0 1 280 200 V460"/>
+    <path d="M40 460 V220 A100 100 0 0 1 240 220 V460"/>
+    <path d="M80 460 V240 A60 60 0 0 1 200 240 V460"/>
+  </g>
+
+  <!-- Castle silhouette -->
+  <g transform="translate(0, 470)" fill="oklch(0.18 0.07 22)" opacity="0.75">
+    <path d="M0 160 L0 90 L40 90 L40 75 L80 75 L80 90 L120 90 L120 60 L150 60 L150 70 L175 70 L175 50 L200 50 L200 30 L225 30 L225 50 L250 50 L250 70 L275 70 L275 60 L305 60 L305 90 L345 90 L345 75 L385 75 L385 90 L425 90 L425 80 L470 80 L470 90 L520 90 L520 70 L555 70 L555 60 L585 60 L585 50 L615 50 L615 60 L645 60 L645 70 L680 70 L680 90 L730 90 L730 80 L775 80 L775 90 L815 90 L815 75 L855 75 L855 90 L895 90 L895 60 L925 60 L925 70 L955 70 L955 50 L985 50 L985 30 L1015 30 L1015 50 L1045 50 L1045 70 L1075 70 L1075 60 L1105 60 L1105 90 L1145 90 L1145 75 L1200 75 L1200 160 Z"/>
+  </g>
+
+  <!-- Brand -->
+  <g transform="translate(90, 200)" fill="oklch(0.965 0.018 82)">
+    <text font-family="Cormorant Garamond, Georgia, serif" font-size="36" font-style="italic" font-weight="400" letter-spacing="2">VILANOVA I LA GELTRÚ · CASC ANTIC</text>
+    <text y="180" font-family="Cormorant Garamond, Georgia, serif" font-size="220" font-weight="500" letter-spacing="-4">
+      <tspan font-style="italic" font-weight="400" font-size="120" dy="0">Cal </tspan>
+      <tspan font-weight="600">Purgat</tspan>
+    </text>
+    <text y="270" font-family="Cormorant Garamond, Georgia, serif" font-size="44" font-style="italic" fill="oklch(0.965 0.018 82)" opacity="0.92">Cuina catalana al peu del Castell de la Geltrú</text>
+  </g>
+
+  <!-- Bottom right detail -->
+  <g transform="translate(1080, 580)" fill="oklch(0.78 0.108 82)" font-family="Inter, sans-serif" font-size="14" letter-spacing="3" text-anchor="end">
+    <text>+34 938 14 21 45</text>
+  </g>
+</svg>

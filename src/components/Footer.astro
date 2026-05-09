@@ -1,0 +1,102 @@
+---
+import { site } from "../data/site";
+import { photoCredits } from "../data/credits";
+import Wordmark from "./decor/Wordmark.astro";
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+
+const year = new Date().getFullYear();
+---
+<footer class="relative night-bg text-cream pt-24 md:pt-28 pb-10 overflow-hidden">
+  <div class="container-page relative">
+    <div class="grid md:grid-cols-12 gap-10 mb-14">
+      <div class="md:col-span-5">
+        <Wordmark class="text-cream mb-5" />
+        <p class="text-cream/70 max-w-sm leading-relaxed">
+          {t.footer.tagline}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h4 class="text-[11px] tracking-[0.24em] uppercase text-gold/80 mb-4">
+          {t.reserva.addressLabel}
+        </h4>
+        <p class="text-cream/85">{site.address.street}</p>
+        <p class="text-cream/85">{site.address.postal} {site.address.city}</p>
+        <p class="text-cream/85">{site.address.countryName}</p>
+      </div>
+
+      <div class="md:col-span-4">
+        <h4 class="text-[11px] tracking-[0.24em] uppercase text-gold/80 mb-4">
+          {t.reserva.phoneLabel}
+        </h4>
+        <a
+          href={`tel:${site.phoneCallable}`}
+          class="font-display text-2xl text-cream hover:text-gold transition-colors"
+        >
+          {site.phone}
+        </a>
+        <div class="mt-4 flex items-center gap-4 text-sm text-cream/65">
+          <a href={site.social.googleMaps} target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors">Google Maps</a>
+          <span class="opacity-40">·</span>
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hairline opacity-50 mb-8"></div>
+
+    <details id="credits" class="text-cream/65 text-xs mb-8 group">
+      <summary class="cursor-pointer list-none flex items-center gap-2 select-none hover:text-cream/90 transition-colors">
+        <span class="text-[11px] tracking-[0.24em] uppercase text-gold/80">
+          {t.footer.creditsTitle}
+        </span>
+        <svg width="10" height="10" viewBox="0 0 10 10" class="transition-transform group-open:rotate-90 opacity-60">
+          <path d="M3 1 L7 5 L3 9" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </summary>
+      <div class="mt-4 max-w-3xl leading-relaxed">
+        <p class="text-cream/55 mb-3">{t.footer.creditsBody}</p>
+        <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1">
+          {photoCredits.map((c) => (
+            <li class="text-cream/70">
+              <span class="text-cream/85">{c.file}</span>
+              <span class="opacity-60"> — </span>
+              <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors">{c.author}</a>
+              <span class="opacity-60">, </span>
+              <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer" class="hover:text-cream transition-colors">{c.license}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-xs text-cream/55 pt-2">
+      <p>© {year} {site.legalName}. {t.footer.rights}</p>
+      <div class="flex items-center gap-5">
+        <a href="#" class="hover:text-cream/85 transition-colors">{t.footer.legal}</a>
+        <a href="#" class="hover:text-cream/85 transition-colors">{t.footer.privacy}</a>
+        <a href="#" class="hover:text-cream/85 transition-colors">{t.footer.cookies}</a>
+      </div>
+    </div>
+
+    <div class="mt-6 pt-6 border-t border-cream/10 flex justify-center">
+      <a
+        href="https://www.tanesolutions.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase text-cream/45 hover:text-gold/85 transition-colors"
+      >
+        <span>{t.footer.poweredBy}</span>
+        <span class="font-display italic text-cream/65 group-hover:text-gold transition-colors normal-case tracking-normal text-base">
+          Tane Solutions
+        </span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="opacity-60 group-hover:opacity-100 transition-opacity"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  class?: string;
+  fill?: string;
+}
+const { class: className = "", fill = "currentColor" } = Astro.props;
+---
+<svg
+  viewBox="0 0 480 160"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-hidden="true"
+  role="presentation"
+  preserveAspectRatio="xMidYEnd meet"
+>
+  <g fill={fill}>
+    <path d="M0 160 L0 110 L20 110 L20 100 L40 100 L40 110 L60 110 L60 95 L75 95 L75 110 L95 110 L95 100 L115 100 L115 110 L135 110 L135 80 L150 80 L150 70 L162 70 L162 60 L174 60 L174 70 L186 70 L186 80 L200 80 L200 50 L210 50 L210 35 L225 35 L225 50 L240 50 L240 30 L255 30 L255 18 L268 18 L268 30 L282 30 L282 50 L296 50 L296 35 L310 35 L310 50 L320 50 L320 80 L335 80 L335 70 L347 70 L347 60 L359 60 L359 70 L371 70 L371 80 L385 80 L385 110 L405 110 L405 100 L425 100 L425 110 L445 110 L445 100 L460 100 L460 110 L480 110 L480 160 Z" />
+  </g>
+</svg>

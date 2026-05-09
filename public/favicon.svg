@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="6" fill="oklch(0.20 0.08 22)"/>
+  <g stroke="oklch(0.78 0.108 82)" stroke-width="1.6" fill="none" stroke-linejoin="round">
+    <path d="M5 27 V14 A11 11 0 0 1 27 14 V27"/>
+  </g>
+  <circle cx="16" cy="14" r="1.6" fill="oklch(0.78 0.108 82)"/>
+</svg>

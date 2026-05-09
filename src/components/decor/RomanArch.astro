@@ -1,0 +1,44 @@
+---
+interface Props {
+  class?: string;
+  stroke?: string;
+  fill?: string;
+  strokeWidth?: number;
+}
+const {
+  class: className = "",
+  stroke = "currentColor",
+  fill = "none",
+  strokeWidth = 1,
+} = Astro.props;
+---
+<svg
+  viewBox="0 0 200 240"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-hidden="true"
+  role="presentation"
+>
+  <path
+    d="M20 240 V100 A80 80 0 0 1 180 100 V240"
+    stroke={stroke}
+    stroke-width={strokeWidth}
+    fill={fill}
+    stroke-linejoin="round"
+  />
+  <path
+    d="M40 240 V104 A60 60 0 0 1 160 104 V240"
+    stroke={stroke}
+    stroke-width={strokeWidth}
+    fill="none"
+    opacity="0.55"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M100 24 V100"
+    stroke={stroke}
+    stroke-width={strokeWidth}
+    opacity="0.35"
+  />
+  <circle cx="100" cy="100" r="3" fill={stroke} opacity="0.5" />
+</svg>
